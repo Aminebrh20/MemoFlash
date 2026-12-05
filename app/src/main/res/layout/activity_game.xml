@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : activity_game.xml
+  Description : Interface graphique de la partie : infos, consigne, plateau (FrameLayout) et voile de pause
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <TextView
+        android:id="@+id/tvDefiBandeau"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_defi"
+        android:gravity="center"
+        android:padding="6dp"
+        android:text="@string/bandeau_defi"
+        android:textColor="@color/blanc"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Barre d'informations : chronomètre, réussites, erreurs, pause -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_carte_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp">
+
+        <TextView
+            android:id="@+id/tvChrono"
+            style="@style/InfoPartie" />
+
+        <TextView
+            android:id="@+id/tvReussites"
+            style="@style/InfoPartie"
+            android:textColor="@color/succes" />
+
+        <TextView
+            android:id="@+id/tvErreurs"
+            style="@style/InfoPartie"
+            android:textColor="@color/erreur" />
+
+        <ImageButton
+            android:id="@+id/btnPause"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/pause"
+            android:src="@drawable/ic_pause" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvConsigne"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:minHeight="40dp"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/texte_principal"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <!-- FrameLayout : le plateau et le voile (compte à rebours / pause) sont superposés -->
+    <FrameLayout
+        android:id="@+id/zoneJeu"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="12dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:id="@+id/plateau"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_overlay"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:textColor="@color/blanc"
+            android:textSize="64sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvCycleVie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primaire_clair"
+        android:padding="6dp"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="11sp" />
+</LinearLayout>

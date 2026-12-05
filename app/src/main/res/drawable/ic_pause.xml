@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : ic_pause.xml
+  Description : Icône pause
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/primaire"
+        android:pathData="M6,19h4V5H6v14zM14,5v14h4V5h-4z" />
+</vector>

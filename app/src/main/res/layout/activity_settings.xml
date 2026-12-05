@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : activity_settings.xml
+  Description : Interface graphique des paramètres (profil, son, langue, thème, rappel)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Profil -->
+            <TextView style="@style/Texte.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/section_profil" />
+
+            <LinearLayout
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAvatarParametres"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_avatar_selectionne"
+                    android:gravity="center"
+                    android:textSize="28sp" />
+
+                <EditText
+                    android:id="@+id/etPseudoParametres"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:autofillHints="username"
+                    android:hint="@string/hint_pseudo"
+                    android:inputType="textPersonName"
+                    android:maxLength="15"
+                    android:minHeight="48dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChangerAvatar"
+                    style="@style/Widget.MemoFlash.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/avatar" />
+            </LinearLayout>
+
+            <!-- Jeu -->
+            <TextView style="@style/Texte.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_jeu" />
+
+            <LinearLayout
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swSon"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/son" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swVibration"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/vibration" />
+
+                <CheckBox
+                    android:id="@+id/cbDaltonien"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/mode_daltonien" />
+            </LinearLayout>
+
+            <!-- Langue et thème -->
+            <TextView style="@style/Texte.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_affichage" />
+
+            <LinearLayout
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/langue" />
+
+                <Spinner
+                    android:id="@+id/spLangue"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
+
+                <TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/theme" />
+
+                <RadioGroup
+                    android:id="@+id/rgTheme"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton android:id="@+id/rbClair" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/theme_clair" />
+                    <RadioButton android:id="@+id/rbSombre" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/theme_sombre" />
+                    <RadioButton android:id="@+id/rbSysteme" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/theme_systeme" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- Rappel quotidien -->
+            <TextView style="@style/Texte.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_rappel" />
+
+            <LinearLayout
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swRappel"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/rappel_quotidien" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/heure_rappel" />
+
+                    <TextView
+                        android:id="@+id/tvHeureRappel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/primaire"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHeureRappel"
+                        style="@style/Widget.MemoFlash.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modifier" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnEnregistrer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/enregistrer" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReinitialiser"
+                style="@style/Widget.MemoFlash.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reinitialiser"
+                android:textColor="@color/erreur"
+                app:strokeColor="@color/erreur"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

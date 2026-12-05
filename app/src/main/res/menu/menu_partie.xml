@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : menu_partie.xml
+  Description : Menu d'options de l'écran de partie
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_pause" android:icon="@drawable/ic_pause_blanc" android:title="@string/pause" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_regles_partie" android:title="@string/regles_du_jeu" app:showAsAction="never" />
+</menu>

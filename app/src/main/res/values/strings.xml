@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : strings.xml
+  Description : Textes centralisés de l'application
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<resources>
+    <string name="app_name">MémoFlash</string>
+    <string name="slogan">Entraînez votre mémoire en quelques minutes</string>
+    <string name="chargement">Chargement des données locales…</string>
+    <string name="version_app">Version %1$s · EMSI 2026-2027</string>
+    <string name="logo">Logo MémoFlash</string>
+
+    <!-- Actions communes -->
+    <string name="ok">OK</string>
+    <string name="annuler">Annuler</string>
+    <string name="continuer">Continuer</string>
+    <string name="compris">Compris !</string>
+    <string name="jouer">Jouer</string>
+    <string name="modifier">Modifier</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="details">Voir les détails</string>
+    <string name="partager">Partager</string>
+    <string name="accueil">Accueil</string>
+    <string name="quitter">Quitter</string>
+    <string name="quitter_message">Voulez-vous vraiment quitter MémoFlash ?</string>
+    <string name="statistiques">Statistiques</string>
+    <string name="badges">Badges</string>
+    <string name="parametres">Paramètres</string>
+    <string name="a_propos">À propos</string>
+    <string name="a_propos_message">MémoFlash 1.0\n\nJeu mobile de mémoire et de concentration : 4 mini-jeux, 10 niveaux chacun, étoiles, badges et statistiques.\n\nProjet de Développement mobile – EMSI\nEncadré par Mme Salma OUSSAHI\n\nRéalisé par :\nAmine Bourahla\nYassine Ait Alaya\nAdam Mourad\nGhali El Abhar</string>
+    <string name="regles_du_jeu">Règles du jeu</string>
+
+    <!-- Profil -->
+    <string name="titre_profil">Création du profil</string>
+    <string name="profil_bienvenue">Bienvenue sur MémoFlash !</string>
+    <string name="profil_sous_titre">Créez votre profil local pour suivre votre progression.</string>
+    <string name="label_pseudo">Pseudo</string>
+    <string name="hint_pseudo">Votre pseudo (2 à 15 caractères)</string>
+    <string name="label_avatar">Choisissez un avatar</string>
+    <string name="avatar">Avatar</string>
+    <string name="label_date_naissance">Date de naissance (facultative)</string>
+    <string name="date_non_renseignee">Non renseignée</string>
+    <string name="date_naissance_valeur">%1$s (%2$d ans)</string>
+    <string name="choisir_date">Choisir</string>
+    <string name="confidentialite">J\'accepte que mes données restent uniquement sur cet appareil</string>
+    <string name="commencer">Commencer à jouer</string>
+    <string name="erreur_pseudo">Le pseudo doit contenir au moins 2 caractères</string>
+    <string name="titre_public_vise">Public visé</string>
+    <string name="message_public_vise">MémoFlash est conçu pour les joueurs à partir de %1$d ans. Voulez-vous continuer quand même ?</string>
+    <string name="bienvenue">Bienvenue %1$s ! Votre profil a été créé.</string>
+
+    <!-- Accueil -->
+    <string name="bonjour">Bonjour, %1$s !</string>
+    <string name="serie_jours">🔥 Série : %1$d jour(s) consécutif(s)</string>
+    <string name="badges_resume">🏅 %1$d / %2$d badges obtenus</string>
+    <string name="defi_du_jour">⚡ Défi du jour</string>
+    <string name="defi_description">%1$s – niveau %2$d</string>
+    <string name="relever">Relever</string>
+    <string name="mini_jeux">Mini-jeux</string>
+    <string name="astuce_appui_long">Appui long : plus d\'options</string>
+    <string name="progression_jeu">%1$d / %2$d niveaux réussis · %3$d ★</string>
+    <string name="popup_continuer">Continuer (niveau en cours)</string>
+
+    <!-- Niveaux -->
+    <string name="choisir_niveau">Choisissez un niveau</string>
+    <string name="niveau_numero">Niveau %1$d</string>
+    <string name="resume_niveaux">%1$d / %2$d niveaux réussis · %3$d / %4$d étoiles</string>
+    <string name="niveau_verrouille">Niveau verrouillé 🔒</string>
+    <string name="niveau_verrouille_message">Obtenez au moins une étoile au niveau précédent pour débloquer ce niveau.</string>
+    <string name="info_niveau">Étoiles obtenues : %1$s\nMeilleur score : %2$d points\nTemps limite : %3$s\n\nPrêt à jouer ?</string>
+
+    <!-- Partie -->
+    <string name="titre_partie">%1$s · Niv. %2$d</string>
+    <string name="bandeau_defi">⚡ Défi du jour</string>
+    <string name="info_chrono">⏱ %1$s</string>
+    <string name="info_reussites">✔ %1$d</string>
+    <string name="info_erreurs">✗ %1$d</string>
+    <string name="info_erreurs_max">✗ %1$d/%2$d</string>
+    <string name="consigne_preparez_vous">Préparez-vous…</string>
+    <string name="consigne_memorisez">Mémorisez les cartes !</string>
+    <string name="consigne_paires">Retrouvez les paires identiques</string>
+    <string name="consigne_sequence_regardez">Manche %1$d/%2$d : observez la séquence…</string>
+    <string name="consigne_sequence_a_vous">À vous ! Reproduisez la séquence</string>
+    <string name="consigne_erreur_rejouer">Erreur ! Regardez à nouveau…</string>
+    <string name="consigne_grille_regardez">Manche %1$d/%2$d : mémorisez les cases…</string>
+    <string name="consigne_grille_a_vous">Touchez les %1$d cases allumées</string>
+    <string name="consigne_couleur">Le plus vite possible, sans vous tromper !</string>
+    <string name="couleur_mode_encre">Touchez la couleur de l\'ENCRE</string>
+    <string name="couleur_mode_mot">⚠ Consigne inversée : touchez le MOT</string>
+    <string name="consigne_pause">Partie en pause : le plateau est masqué</string>
+    <string name="pause">Pause</string>
+    <string name="pause_overlay">⏸</string>
+    <string name="pause_message">Temps restant : %1$s\nRéussites : %2$d · Erreurs : %3$d</string>
+    <string name="reprendre">Reprendre</string>
+    <string name="recommencer">Recommencer</string>
+    <string name="abandonner">Abandonner</string>
+    <string name="abandonner_titre">Abandonner la partie ?</string>
+    <string name="abandonner_message">La partie sera enregistrée comme non terminée, sans étoile.</string>
+    <string name="partie_abandonnee">Partie abandonnée</string>
+    <string name="etat_restaure">Partie restaurée après la rotation de l\'écran</string>
+    <string name="cycle_de_vie">Cycle de vie : %1$s</string>
+
+    <!-- Résultat -->
+    <string name="titre_resultat">Résultat</string>
+    <string name="resultat_bravo">Bravo !</string>
+    <string name="resultat_presque">Presque !</string>
+    <string name="resultat_echec">Partie échouée</string>
+    <string name="score_points">%1$d pts</string>
+    <string name="label_reussites">Réussites</string>
+    <string name="label_erreurs">Erreurs</string>
+    <string name="label_precision">Précision</string>
+    <string name="label_duree">Durée</string>
+    <string name="pourcentage">%1$d %%</string>
+    <string name="meilleur_score">Meilleur score sur ce niveau : %1$d pts</string>
+    <string name="nouveau_record">🎉 Nouveau record sur ce niveau !</string>
+    <string name="badge_debloque">Badge débloqué !\n%1$s</string>
+    <string name="defi_reussi">⚡ Défi du jour réussi : votre série augmente !</string>
+    <string name="niveau_suivant">Niveau suivant</string>
+    <string name="rejouer">Rejouer</string>
+    <string name="retour_niveaux">Retour aux niveaux</string>
+    <string name="texte_partage">J\'ai obtenu %1$d points à %2$s (niveau %3$d) %4$s sur MémoFlash ! Sauras-tu faire mieux ?</string>
+
+    <!-- Statistiques -->
+    <string name="titre_statistiques">Statistiques</string>
+    <string name="filtrer_par_jeu">Mini-jeu</string>
+    <string name="tous_les_jeux">Tous les mini-jeux</string>
+    <string name="sept_jours">7 derniers jours</string>
+    <string name="trente_jours">30 derniers jours</string>
+    <string name="stat_parties">Parties</string>
+    <string name="stat_meilleur">Meilleur score</string>
+    <string name="stat_precision">Précision moy.</string>
+    <string name="stat_temps">Temps de jeu</string>
+    <string name="precision_par_jeu">Précision par mini-jeu</string>
+    <string name="historique">Historique des parties</string>
+    <string name="astuce_historique">Touchez une partie pour ses détails, appui long pour plus d\'options.</string>
+    <string name="aucune_partie">Aucune partie sur cette période.</string>
+    <string name="detail_partie">%1$s · précision %2$d %%</string>
+    <string name="details_partie">Date : %1$s\nScore : %2$d points\nRéussites : %3$d\nErreurs : %4$d\nPrécision : %5$d %%\nDurée : %6$s\nÉtoiles : %7$s</string>
+    <string name="partie_non_terminee">Non terminée</string>
+    <string name="rejouer_ce_niveau">Rejouer ce niveau</string>
+    <string name="supprimer_partie">Supprimer la partie ?</string>
+    <string name="supprimer_partie_message">Cette partie sera retirée de l\'historique et des statistiques.</string>
+    <string name="partie_supprimee">Partie supprimée</string>
+
+    <!-- Badges -->
+    <string name="titre_badges">Badges</string>
+    <string name="badge_obtenu_le">Obtenu le %1$s</string>
+    <string name="badge_verrouille">À débloquer</string>
+    <string name="badge_a_debloquer">Pas encore obtenu.</string>
+    <string name="badge_details">Condition : %1$s\n\n%2$s</string>
+
+    <!-- Paramètres -->
+    <string name="titre_parametres">Paramètres</string>
+    <string name="section_profil">Profil</string>
+    <string name="section_jeu">Jeu</string>
+    <string name="section_affichage">Langue et thème</string>
+    <string name="section_rappel">Rappel quotidien</string>
+    <string name="son">Son</string>
+    <string name="vibration">Vibrations</string>
+    <string name="mode_daltonien">Mode daltonien (symboles en plus des couleurs)</string>
+    <string name="langue">Langue</string>
+    <string name="theme">Thème</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_systeme">Système</string>
+    <string name="rappel_quotidien">Me rappeler de jouer chaque jour</string>
+    <string name="heure_rappel">Heure :</string>
+    <string name="parametres_enregistres">Paramètres enregistrés</string>
+    <string name="rappel_programme">Rappel prévu chaque jour à %1$s</string>
+    <string name="langue_bientot">La traduction sera disponible dans une prochaine version.</string>
+    <string name="reinitialiser">Réinitialiser la progression</string>
+    <string name="reinitialiser_message">Toutes les parties, étoiles et badges seront effacés. Cette opération est irréversible.</string>
+    <string name="progression_reinitialisee">Progression réinitialisée</string>
+</resources>

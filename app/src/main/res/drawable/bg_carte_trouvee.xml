@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : bg_carte_trouvee.xml
+  Description : Forme personnalisée : carte d une paire trouvée
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/succes_clair" />
+    <corners android:radius="12dp" />
+    <stroke android:width="2dp" android:color="@color/succes" />
+</shape>

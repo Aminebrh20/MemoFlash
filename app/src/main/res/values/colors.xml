@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : colors.xml
+  Description : Palette de couleurs centralisée de l'application (thème clair)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<resources>
+    <color name="primaire">#4F46E5</color>
+    <color name="primaire_fonce">#3730A3</color>
+    <color name="primaire_clair">#E0E7FF</color>
+    <color name="accent">#F59E0B</color>
+
+    <color name="fond">#F5F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="bordure">#E5E7EB</color>
+    <color name="texte_principal">#1F2937</color>
+    <color name="texte_secondaire">#6B7280</color>
+    <color name="texte_inverse">#FFFFFF</color>
+    <color name="texte_principal_clair">#1F2937</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="overlay">#E61F2937</color>
+
+    <color name="succes">#22C55E</color>
+    <color name="succes_clair">#DCFCE7</color>
+    <color name="erreur">#EF4444</color>
+    <color name="erreur_clair">#FEE2E2</color>
+    <color name="etoile">#FBBF24</color>
+    <color name="gris_verrou">#9CA3AF</color>
+
+    <!-- Une couleur propre à chaque mini-jeu (charte graphique) -->
+    <color name="jeu_paires">#F97316</color>
+    <color name="jeu_sequence">#8B5CF6</color>
+    <color name="jeu_grille">#14B8A6</color>
+    <color name="jeu_couleur">#EC4899</color>
+
+    <color name="pad_rouge">#EF4444</color>
+    <color name="pad_bleu">#3B82F6</color>
+    <color name="pad_vert">#22C55E</color>
+    <color name="pad_jaune">#FACC15</color>
+
+    <color name="carte_verso_debut">#6366F1</color>
+    <color name="carte_verso_fin">#A855F7</color>
+    <color name="case_eteinte">#CBD5E1</color>
+    <color name="case_allumee">#F59E0B</color>
+</resources>

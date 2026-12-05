@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : colors.xml
+  Description : Couleurs redéfinies pour le thème sombre
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<resources>
+    <color name="fond">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="bordure">#334155</color>
+    <color name="texte_principal">#F1F5F9</color>
+    <color name="texte_secondaire">#94A3B8</color>
+    <color name="primaire_clair">#312E81</color>
+    <color name="succes_clair">#14532D</color>
+    <color name="erreur_clair">#7F1D1D</color>
+    <color name="case_eteinte">#475569</color>
+</resources>

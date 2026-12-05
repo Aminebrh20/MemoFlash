@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : arrays.xml
+  Description : Tableaux de chaînes (noms des couleurs du mini-jeu Couleur piège)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<resources>
+    <string-array name="noms_couleurs">
+        <item>ROUGE</item>
+        <item>BLEU</item>
+        <item>VERT</item>
+        <item>JAUNE</item>
+    </string-array>
+</resources>

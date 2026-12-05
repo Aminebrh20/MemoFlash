@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : menu_popup_partie.xml
+  Description : PopupMenu associé à une partie de l'historique (appui long)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/popup_details" android:title="@string/details" />
+    <item android:id="@+id/popup_rejouer" android:title="@string/rejouer_ce_niveau" />
+    <item android:id="@+id/popup_supprimer" android:title="@string/supprimer" />
+</menu>

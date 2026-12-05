@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : menu_resultat.xml
+  Description : Menu d'options de l'écran de résultat
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_partager" android:icon="@drawable/ic_share" android:title="@string/partager" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_accueil" android:icon="@drawable/ic_home" android:title="@string/accueil" app:showAsAction="ifRoom" />
+</menu>

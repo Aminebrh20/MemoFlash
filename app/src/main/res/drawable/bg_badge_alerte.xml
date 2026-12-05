@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : bg_badge_alerte.xml
+  Description : Forme personnalisée : étiquette d'alerte (consigne inversée)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/erreur_clair" />
+    <corners android:radius="20dp" />
+    <stroke android:width="1dp" android:color="@color/erreur" />
+</shape>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : plateau_couleur_piege.xml
+  Description : Plateau du mini-jeu Couleur piège : consigne, mot coloré et 4 boutons (TableLayout)
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_carte_surface"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvModeConsigne"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/texte_principal"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvMotCouleur"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:textSize="52sp"
+        android:textStyle="bold" />
+
+    <TableLayout
+        android:id="@+id/tableBoutonsCouleurs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="*">
+
+        <TableRow>
+            <Button
+                android:id="@+id/btnCouleur0"
+                style="@style/BoutonCouleur" />
+            <Button
+                android:id="@+id/btnCouleur1"
+                style="@style/BoutonCouleur" />
+        </TableRow>
+
+        <TableRow>
+            <Button
+                android:id="@+id/btnCouleur2"
+                style="@style/BoutonCouleur" />
+            <Button
+                android:id="@+id/btnCouleur3"
+                style="@style/BoutonCouleur" />
+        </TableRow>
+    </TableLayout>
+</LinearLayout>
