@@ -13,6 +13,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_statistiques" android:icon="@drawable/ic_stats" android:title="@string/statistiques" app:showAsAction="ifRoom" />
     <item android:id="@+id/action_badges" android:icon="@drawable/ic_badge" android:title="@string/badges" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_classement" android:title="@string/classement" app:showAsAction="never" />
     <item android:id="@+id/action_parametres" android:title="@string/parametres" app:showAsAction="never" />
     <item android:id="@+id/action_a_propos" android:title="@string/a_propos" app:showAsAction="never" />
     <item android:id="@+id/action_quitter" android:title="@string/quitter" app:showAsAction="never" />

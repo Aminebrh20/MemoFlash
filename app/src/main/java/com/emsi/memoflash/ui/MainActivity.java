@@ -168,6 +168,8 @@ public class MainActivity extends BaseActivity {
             ouvrir(StatsActivity.class);
         } else if (id == R.id.action_badges) {
             ouvrir(BadgesActivity.class);
+        } else if (id == R.id.action_classement) {
+            ouvrir(LeaderboardActivity.class);
         } else if (id == R.id.action_parametres) {
             ouvrir(SettingsActivity.class);
         } else if (id == R.id.action_a_propos) {

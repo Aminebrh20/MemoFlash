@@ -1,0 +1,14 @@
+{
+  "name": "memoflash-backend",
+  "version": "1.0.0",
+  "description": "API REST Node.js + SQLite (sans dépendance externe) pour MémoFlash Android (Volley)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

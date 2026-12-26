@@ -32,6 +32,7 @@ import com.emsi.memoflash.data.DataRepository;
 import com.emsi.memoflash.model.MiniJeu;
 import com.emsi.memoflash.model.Partie;
 import com.emsi.memoflash.model.Statistique;
+import com.emsi.memoflash.network.MemoFlashApiService;
 import com.emsi.memoflash.utils.Constants;
 import com.emsi.memoflash.utils.UiUtils;
 
@@ -169,6 +170,7 @@ public class StatsActivity extends BaseActivity {
                         .setMessage(R.string.supprimer_partie_message)
                         .setPositiveButton(R.string.supprimer, (d, w) -> {
                             DataRepository.supprimerPartie(p.getId());
+                            MemoFlashApiService.syncInBackground(this);
                             rafraichir();
                             Toast.makeText(this, R.string.partie_supprimee, Toast.LENGTH_SHORT).show();
                         })

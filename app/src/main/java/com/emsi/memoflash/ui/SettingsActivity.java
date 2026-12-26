@@ -1,7 +1,7 @@
 /*
  * Projet : MémoFlash - Jeu mobile de mémoire et de concentration
  * Fichier : SettingsActivity.java
- * Description : Paramètres : profil, son, vibration, langue, thème, rappel quotidien, réinitialisation
+ * Description : Paramètres persistés (SQLite / SharedPreferences) et configuration du serveur Volley
  * Responsable(s) :
  * - BOURAHLA Amine
  * - AIT ALAYA Yassine
@@ -28,24 +28,29 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import com.emsi.memoflash.R;
 import com.emsi.memoflash.data.DataRepository;
+import com.emsi.memoflash.data.PreferencesManager;
 import com.emsi.memoflash.model.Joueur;
 import com.emsi.memoflash.model.Parametres;
+import com.emsi.memoflash.network.ApiCallback;
+import com.emsi.memoflash.network.MemoFlashApiService;
 import com.emsi.memoflash.utils.Constants;
 import com.emsi.memoflash.utils.UiUtils;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 public class SettingsActivity extends BaseActivity {
 
     private static final String[] LANGUES = {"Français", "English", "العربية"};
 
-    private TextView tvAvatar, tvHeureRappel;
-    private EditText etPseudo;
-    private SwitchCompat swSon, swVibration, swRappel;
+    private TextView tvAvatar, tvHeureRappel, tvStatutSync;
+    private EditText etPseudo, etServeurUrl;
+    private SwitchCompat swSon, swVibration, swRappel, swAutoSync;
     private CheckBox cbDaltonien;
     private Spinner spLangue;
     private RadioGroup rgTheme;
-    private Button btnHeureRappel;
+    private Button btnHeureRappel, btnTesterServeur, btnSynchroniser;
     private String avatar;
     private int heure, minute;
 
@@ -66,11 +71,18 @@ public class SettingsActivity extends BaseActivity {
         btnHeureRappel = findViewById(R.id.btnHeureRappel);
         tvHeureRappel = findViewById(R.id.tvHeureRappel);
 
+        etServeurUrl = findViewById(R.id.etServeurUrl);
+        swAutoSync = findViewById(R.id.swAutoSync);
+        tvStatutSync = findViewById(R.id.tvStatutSync);
+        btnTesterServeur = findViewById(R.id.btnTesterServeur);
+        btnSynchroniser = findViewById(R.id.btnSynchroniser);
+
         ArrayAdapter<String> adapterLangues = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, LANGUES);
         adapterLangues.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spLangue.setAdapter(adapterLangues);
 
         Parametres p = DataRepository.getParametres();
+        PreferencesManager prefs = DataRepository.getPreferences();
         Joueur joueur = DataRepository.getJoueur();
         if (savedInstanceState == null) {
             avatar = joueur != null ? joueur.getAvatar() : Constants.AVATARS[0];
@@ -84,6 +96,8 @@ public class SettingsActivity extends BaseActivity {
             rgTheme.check(p.theme == Parametres.THEME_SOMBRE ? R.id.rbSombre
                     : p.theme == Parametres.THEME_SYSTEME ? R.id.rbSysteme : R.id.rbClair);
             swRappel.setChecked(p.rappelActif);
+            etServeurUrl.setText(prefs.getServerUrl());
+            swAutoSync.setChecked(prefs.isAutoSyncEnabled());
         } else {
             avatar = savedInstanceState.getString("avatar");
             heure = savedInstanceState.getInt("heure");
@@ -91,12 +105,15 @@ public class SettingsActivity extends BaseActivity {
         }
         tvAvatar.setText(avatar);
         afficherHeure();
+        afficherStatutSync();
         btnHeureRappel.setEnabled(swRappel.isChecked());
 
         tvAvatar.setOnClickListener(v -> choisirAvatar());
         findViewById(R.id.btnChangerAvatar).setOnClickListener(v -> choisirAvatar());
         swRappel.setOnCheckedChangeListener((b, coche) -> btnHeureRappel.setEnabled(coche));
         btnHeureRappel.setOnClickListener(v -> choisirHeure());
+        btnTesterServeur.setOnClickListener(v -> testerConnexionServeur());
+        btnSynchroniser.setOnClickListener(v -> synchroniserMaintenant());
         findViewById(R.id.btnEnregistrer).setOnClickListener(v -> enregistrer());
         findViewById(R.id.btnReinitialiser).setOnClickListener(v -> confirmerReinitialisation());
     }
@@ -127,17 +144,90 @@ public class SettingsActivity extends BaseActivity {
         tvHeureRappel.setText(String.format(Locale.FRANCE, "%02d:%02d", heure, minute));
     }
 
+    private void afficherStatutSync() {
+        PreferencesManager prefs = DataRepository.getPreferences();
+        long lastSync = prefs.getLastSyncAt();
+        int pending = DataRepository.getPendingSyncCount();
+        if (lastSync <= 0) {
+            tvStatutSync.setText(getString(R.string.sync_statut_jamais, pending));
+        } else {
+            String date = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE)
+                    .format(new Date(lastSync));
+            tvStatutSync.setText(getString(R.string.sync_statut_date, date, pending));
+        }
+    }
+
+    private void appliquerConfigServeur() {
+        PreferencesManager prefs = DataRepository.getPreferences();
+        prefs.setServerUrl(etServeurUrl.getText().toString());
+        prefs.setAutoSyncEnabled(swAutoSync.isChecked());
+        etServeurUrl.setText(prefs.getServerUrl());
+    }
+
+    private void testerConnexionServeur() {
+        appliquerConfigServeur();
+        setBoutonsReseauActifs(false);
+        tvStatutSync.setText(R.string.sync_en_cours);
+        MemoFlashApiService.checkHealth(this, new ApiCallback<String>() {
+            @Override
+            public void onSuccess(String result) {
+                if (isFinishing() || isDestroyed()) return;
+                setBoutonsReseauActifs(true);
+                String msg = getString(R.string.serveur_ok, result);
+                tvStatutSync.setText(msg);
+                Toast.makeText(SettingsActivity.this, msg, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(String message, int statusCode) {
+                if (isFinishing() || isDestroyed()) return;
+                setBoutonsReseauActifs(true);
+                String msg = getString(R.string.serveur_erreur, message);
+                tvStatutSync.setText(msg);
+                Toast.makeText(SettingsActivity.this, msg, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void synchroniserMaintenant() {
+        appliquerConfigServeur();
+        setBoutonsReseauActifs(false);
+        tvStatutSync.setText(R.string.sync_en_cours);
+        MemoFlashApiService.syncNow(this, new ApiCallback<MemoFlashApiService.SyncResult>() {
+            @Override
+            public void onSuccess(MemoFlashApiService.SyncResult result) {
+                if (isFinishing() || isDestroyed()) return;
+                setBoutonsReseauActifs(true);
+                afficherStatutSync();
+                Toast.makeText(SettingsActivity.this,
+                        getString(R.string.sync_succes, result.uploaded, result.deleted),
+                        Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onError(String message, int statusCode) {
+                if (isFinishing() || isDestroyed()) return;
+                setBoutonsReseauActifs(true);
+                String msg = getString(R.string.serveur_erreur, message);
+                tvStatutSync.setText(msg);
+                Toast.makeText(SettingsActivity.this, msg, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void setBoutonsReseauActifs(boolean actifs) {
+        btnTesterServeur.setEnabled(actifs);
+        btnSynchroniser.setEnabled(actifs);
+    }
+
     private void enregistrer() {
         String pseudo = etPseudo.getText().toString().trim();
         if (TextUtils.isEmpty(pseudo) || pseudo.length() < 2) {
             etPseudo.setError(getString(R.string.erreur_pseudo));
             return;
         }
-        Joueur joueur = DataRepository.getJoueur();
-        if (joueur != null) {
-            joueur.setPseudo(pseudo);
-            joueur.setAvatar(avatar);
-        }
+        DataRepository.mettreAJourJoueur(pseudo, avatar);
+
         Parametres p = DataRepository.getParametres();
         p.son = swSon.isChecked();
         p.vibration = swVibration.isChecked();
@@ -151,6 +241,9 @@ public class SettingsActivity extends BaseActivity {
                 : idTheme == R.id.rbSysteme ? Parametres.THEME_SYSTEME : Parametres.THEME_CLAIR;
         boolean themeChange = nouveauTheme != p.theme;
         p.theme = nouveauTheme;
+        DataRepository.sauvegarderParametres();
+        appliquerConfigServeur();
+        MemoFlashApiService.syncInBackground(this);
 
         String message = getString(R.string.parametres_enregistres);
         if (p.rappelActif) {
@@ -169,6 +262,8 @@ public class SettingsActivity extends BaseActivity {
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .setPositiveButton(R.string.reinitialiser, (d, w) -> {
                     DataRepository.reinitialiserProgression();
+                    MemoFlashApiService.syncInBackground(this);
+                    afficherStatutSync();
                     Toast.makeText(this, R.string.progression_reinitialisee, Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(R.string.annuler, null)

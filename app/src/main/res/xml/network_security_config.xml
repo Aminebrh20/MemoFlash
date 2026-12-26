@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : MémoFlash - Jeu mobile de mémoire et de concentration
+  Fichier : network_security_config.xml
+  Description : Autorise HTTP en clair pour tester le serveur local (émulateur / réseau local). Restreindre à HTTPS en production.
+  Responsable(s) :
+  - BOURAHLA Amine
+  - AIT ALAYA Yassine
+  - MOURAD Adam
+  - EL ABHAR Ghali
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

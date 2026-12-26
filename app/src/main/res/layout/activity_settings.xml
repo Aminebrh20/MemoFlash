@@ -165,6 +165,70 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Serveur & synchronisation Volley -->
+            <TextView style="@style/Texte.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_serveur" />
+
+            <LinearLayout
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Texte.Secondaire"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_url_serveur" />
+
+                <EditText
+                    android:id="@+id/etServeurUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="url"
+                    android:hint="@string/hint_url_serveur"
+                    android:inputType="textUri"
+                    android:minHeight="48dp" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swAutoSync"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/auto_sync" />
+
+                <TextView
+                    android:id="@+id/tvStatutSync"
+                    style="@style/Texte.Secondaire"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTesterServeur"
+                        style="@style/Widget.MemoFlash.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/tester_connexion" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSynchroniser"
+                        style="@style/Widget.MemoFlash.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/synchroniser_maintenant" />
+                </LinearLayout>
+            </LinearLayout>
+
             <Button
                 android:id="@+id/btnEnregistrer"
                 android:layout_width="match_parent"

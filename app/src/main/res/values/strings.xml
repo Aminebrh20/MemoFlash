@@ -49,7 +49,7 @@
     <string name="date_non_renseignee">Non renseignée</string>
     <string name="date_naissance_valeur">%1$s (%2$d ans)</string>
     <string name="choisir_date">Choisir</string>
-    <string name="confidentialite">J\'accepte que mes données restent uniquement sur cet appareil</string>
+    <string name="confidentialite">J\'accepte que mes données soient enregistrées localement (SQLite) et synchronisées si un serveur est configuré</string>
     <string name="commencer">Commencer à jouer</string>
     <string name="erreur_pseudo">Le pseudo doit contenir au moins 2 caractères</string>
     <string name="titre_public_vise">Public visé</string>
@@ -178,4 +178,27 @@
     <string name="reinitialiser">Réinitialiser la progression</string>
     <string name="reinitialiser_message">Toutes les parties, étoiles et badges seront effacés. Cette opération est irréversible.</string>
     <string name="progression_reinitialisee">Progression réinitialisée</string>
+
+    <!-- Synchronisation Volley & Classement -->
+    <string name="section_serveur">Serveur &amp; synchronisation (Volley)</string>
+    <string name="label_url_serveur">URL de l\'API REST</string>
+    <string name="hint_url_serveur">http://10.0.2.2:3000</string>
+    <string name="auto_sync">Synchroniser automatiquement après chaque partie</string>
+    <string name="tester_connexion">Tester</string>
+    <string name="synchroniser_maintenant">Synchroniser</string>
+    <string name="sync_statut_jamais">Dernière synchro : jamais · %1$d élément(s) en attente</string>
+    <string name="sync_statut_date">Dernière synchro : %1$s · %2$d élément(s) en attente</string>
+    <string name="sync_en_cours">Connexion au serveur…</string>
+    <string name="serveur_ok">Serveur en ligne : %1$s</string>
+    <string name="serveur_erreur">Erreur : %1$s</string>
+    <string name="sync_succes">Synchro réussie (%1$d envoyée(s), %2$d supprimée(s))</string>
+
+    <string name="classement">Classement en ligne</string>
+    <string name="titre_classement">Classement</string>
+    <string name="actualiser">Actualiser</string>
+    <string name="reessayer">Réessayer</string>
+    <string name="classement_vide">Aucun joueur classé pour ce filtre.</string>
+    <string name="classement_detail">%1$d partie(s) · Record %2$d pts · 🔥 %3$d j</string>
+    <string name="classement_etoiles">%1$d ★</string>
+    <string name="classement_vous">%1$s (vous)</string>
 </resources>

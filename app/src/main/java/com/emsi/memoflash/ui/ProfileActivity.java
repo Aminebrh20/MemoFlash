@@ -25,6 +25,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.emsi.memoflash.R;
 import com.emsi.memoflash.data.DataRepository;
+import com.emsi.memoflash.network.MemoFlashApiService;
 import com.emsi.memoflash.utils.Constants;
 
 import java.text.SimpleDateFormat;
@@ -152,6 +153,7 @@ public class ProfileActivity extends BaseActivity {
 
     private void creerProfil(String pseudo) {
         DataRepository.creerJoueur(pseudo, Constants.AVATARS[avatarChoisi], dateNaissance);
+        MemoFlashApiService.syncInBackground(this);
         Intent intent = new Intent(this, MainActivity.class);
         intent.putExtra(Constants.EXTRA_PSEUDO, pseudo); // donnée transmise à l'accueil
         startActivity(intent);

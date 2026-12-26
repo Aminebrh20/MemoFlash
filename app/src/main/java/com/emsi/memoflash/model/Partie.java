@@ -1,7 +1,7 @@
 /*
  * Projet : MémoFlash - Jeu mobile de mémoire et de concentration
  * Fichier : Partie.java
- * Description : Trace d'une partie jouée : score, erreurs, durée, étoiles
+ * Description : Trace d'une partie jouée : score, erreurs, durée, étoiles et état de synchronisation
  * Responsable(s) :
  * - BOURAHLA Amine
  * - AIT ALAYA Yassine
@@ -13,23 +13,36 @@ package com.emsi.memoflash.model;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.UUID;
 
 public class Partie {
 
     private final int id;
+    private final String clientUuid;
     private final int miniJeuId;
     private final int niveau;
     private final long date;
     private final int score;
     private final int reussites;
     private final int erreurs;
-    private final int duree;      // en secondes
-    private final int etoiles;    // 0 à 3
+    private final int duree;              // en secondes
+    private final int secondesRestantes;  // transmis au serveur pour recalculer le score
+    private final int etoiles;            // 0 à 3
     private final boolean terminee;
+    private final boolean defi;
+    private boolean synced;
 
     public Partie(int id, int miniJeuId, int niveau, long date, int score, int reussites,
                   int erreurs, int duree, int etoiles, boolean terminee) {
+        this(id, UUID.randomUUID().toString(), miniJeuId, niveau, date, score, reussites,
+                erreurs, duree, 0, etoiles, terminee, false, false);
+    }
+
+    public Partie(int id, String clientUuid, int miniJeuId, int niveau, long date, int score,
+                  int reussites, int erreurs, int duree, int secondesRestantes, int etoiles,
+                  boolean terminee, boolean defi, boolean synced) {
         this.id = id;
+        this.clientUuid = clientUuid;
         this.miniJeuId = miniJeuId;
         this.niveau = niveau;
         this.date = date;
@@ -37,8 +50,11 @@ public class Partie {
         this.reussites = reussites;
         this.erreurs = erreurs;
         this.duree = duree;
+        this.secondesRestantes = secondesRestantes;
         this.etoiles = etoiles;
         this.terminee = terminee;
+        this.defi = defi;
+        this.synced = synced;
     }
 
     /**
@@ -62,6 +78,7 @@ public class Partie {
     }
 
     public int getId() { return id; }
+    public String getClientUuid() { return clientUuid; }
     public int getMiniJeuId() { return miniJeuId; }
     public int getNiveau() { return niveau; }
     public long getDate() { return date; }
@@ -69,8 +86,12 @@ public class Partie {
     public int getReussites() { return reussites; }
     public int getErreurs() { return erreurs; }
     public int getDuree() { return duree; }
+    public int getSecondesRestantes() { return secondesRestantes; }
     public int getEtoiles() { return etoiles; }
     public boolean isTerminee() { return terminee; }
+    public boolean isDefi() { return defi; }
+    public boolean isSynced() { return synced; }
+    public void setSynced(boolean synced) { this.synced = synced; }
 
     public int getPrecision() {
         int total = reussites + erreurs;

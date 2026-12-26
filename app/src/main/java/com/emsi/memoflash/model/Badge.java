@@ -34,6 +34,8 @@ public class Badge {
     public String getNom() { return nom; }
     public String getCondition() { return condition; }
     public String getIcone() { return icone; }
+    public long getDateObtention() { return dateObtention; }
+    public void setDateObtention(long dateObtention) { this.dateObtention = dateObtention; }
     public boolean isObtenu() { return dateObtention > 0; }
     public void obtenir() { if (!isObtenu()) dateObtention = System.currentTimeMillis(); }
     public void retirer() { dateObtention = 0; }

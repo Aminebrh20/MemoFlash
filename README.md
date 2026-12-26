@@ -30,6 +30,7 @@ automatiquement (onglet **Actions** → dernière exécution → artefact `MemoF
 | Résultat | `ui/ResultActivity` | `activity_result.xml` (FrameLayout + TableLayout) |
 | Statistiques | `ui/StatsActivity` | `activity_stats.xml` + `header_statistiques.xml` |
 | Badges | `ui/BadgesActivity` | `activity_badges.xml` (GridView) |
+| Classement | `ui/LeaderboardActivity` | `activity_leaderboard.xml` (Volley) |
 | Paramètres | `ui/SettingsActivity` | `activity_settings.xml` |
 
 Les 4 mini-jeux sont jouables, avec 10 niveaux chacun (package `game`) :
@@ -78,5 +79,24 @@ la formule de score de la fiche (section 2.4), les étoiles, le déblocage du ni
 La fiche de conception prévoyait Flutter ; le TP impose Java et XML, donc l'application suit le TP et garde la même
 organisation en couches : `ui` (présentation), `game` (moteurs de jeu), `model` (classes du diagramme de classes :
 Joueur, Partie, Niveau, MiniJeu, Badge, Parametres, Statistique) et `data` (données).
-Les données sont pour l'instant en mémoire (données fictives) : elles seront remplacées par la base SQLite au prochain TP,
-et le rappel quotidien deviendra une vraie notification avec les API Android.
+## Backend ajouté (SQLite + SharedPreferences + Volley + API REST)
+
+L'application fonctionne désormais en mode **offline-first** :
+
+- **Persistance locale SQLite** (`data/MemoFlashDbHelper.java`, base `memoflash.db`) :
+  - Tables : `joueur`, `mini_jeux`, `progression`, `parties`, `badges`, `pending_deletes` (avec clés étrangères et index).
+  - Sauvegarde immédiate du profil, des parties, de la progression (étoiles / meilleurs scores / déblocage des niveaux), des badges et de la série quotidienne (incrémentée au plus une fois par jour UTC).
+  - Suppression d'une partie avec **recalcul automatique** de la progression (`etoiles`, `meilleur_score`, verrouillage) et mise en file d'attente de la suppression distante.
+  - Les données fictives en mémoire ont été retirées (base propre au premier lancement).
+- **Préférences locales** (`data/PreferencesManager.java`, `SharedPreferences`) :
+  - Son, vibrations, langue, thème, mode daltonien, rappel quotidien, URL du serveur, auto-sync, token Bearer et date de dernière synchronisation.
+- **Client HTTP Volley** (`com.android.volley:volley:1.2.1`, package `network/`) :
+  - `ApiClient.java` (Singleton `RequestQueue`, retry policy, Bearer token, gestion claire des erreurs réseau/JSON).
+  - `ApiEndpoints.java` et `MemoFlashApiService.java` : test serveur (`/api/health`), inscription (`/api/players`), synchronisation groupée idempotente (`/api/games/sync`), réinitialisation (`/api/progression/reset`) et classement (`/api/leaderboard`).
+  - Nouvel écran `ui/LeaderboardActivity.java` (accessible depuis le menu de l'accueil) et section **Serveur & synchronisation (Volley)** dans `SettingsActivity`.
+- **Serveur API REST** (`backend/server.js`) :
+  - Node.js 22.5+ (zéro dépendance externe : `node:http`, `node:crypto`, `node:sqlite`), recalcul des scores côté serveur, authentification Bearer par token haché SHA-256.
+  - Lancer en local : `cd backend && npm start` (tests : `cd backend && npm test`).
+  - URL par défaut dans l'émulateur Android : `http://10.0.2.2:3000` (voir `backend/README.md`).
+
+> **Note** : le rappel quotidien deviendra une vraie notification avec les API Android dans une prochaine étape.

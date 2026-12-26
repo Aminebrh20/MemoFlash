@@ -26,6 +26,7 @@ import com.emsi.memoflash.data.DataRepository;
 import com.emsi.memoflash.model.Badge;
 import com.emsi.memoflash.model.MiniJeu;
 import com.emsi.memoflash.model.Partie;
+import com.emsi.memoflash.network.MemoFlashApiService;
 import com.emsi.memoflash.utils.Constants;
 import com.emsi.memoflash.utils.UiUtils;
 
@@ -61,6 +62,7 @@ public class ResultActivity extends BaseActivity {
             int ancienRecord = DataRepository.getMeilleurScore(jeu.getId(), numeroNiveau);
             Partie p = DataRepository.enregistrerPartie(jeu.getId(), numeroNiveau, reussites,
                     erreurs, duree, restant, terminee, defi);
+            MemoFlashApiService.syncInBackground(this);
             score = p.getScore();
             etoiles = p.getEtoiles();
             precision = p.getPrecision();
